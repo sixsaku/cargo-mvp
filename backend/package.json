@@ -1,0 +1,16 @@
+{
+  "name": "cargo-mvp-backend",
+  "version": "1.0.0",
+  "description": "Cargo MVP - Firebase Cloud Functions Backend",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^4.5.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

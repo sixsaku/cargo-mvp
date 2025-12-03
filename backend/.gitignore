@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+firebase-debug.log
+*.log
+package-lock.json
+serviceAccountKey.json
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
