@@ -146,6 +146,19 @@ export default function OrderCreatePage() {
       // ✅ Firestore에 주문 저장!
       // collection(db, 'orders') = 'orders' 컬렉션에 접근
       // addDoc = 새 문서(주문) 추가
+      // 한국 시간 생성 (KST = UTC+9)
+      const now = new Date();
+      const kstDate = new Date(now.getTime() + (9 * 60 * 60 * 1000)); // UTC에 9시간 추가
+      const kstString = kstDate.toLocaleString('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+
       const orderData = {
         // 픽업 정보
         pickup: {
@@ -184,8 +197,10 @@ export default function OrderCreatePage() {
         status: 'posted',  // 배정 대기중
 
         // 메타데이터
-        created_at: serverTimestamp(),  // 서버 시간으로 자동 설정
+        created_at: serverTimestamp(),  // 서버 시간 (UTC) - 정렬/필터링용
+        created_at_kst: kstString,      // 한국 시간 문자열 - 표시용
         updated_at: serverTimestamp(),
+        updated_at_kst: kstString,
       };
 
       console.log('Firestore에 저장할 데이터:', orderData);

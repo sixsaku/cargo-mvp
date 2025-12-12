@@ -55,11 +55,25 @@ export default function OrderListPage() {
         const ordersData = snapshot.docs.map((doc) => {
           const data = doc.data();
 
-          // Firestore Timestamp를 문자열로 변환
+          // 한국 시간 표시
+          // 1순위: created_at_kst (이미 한국 시간으로 저장된 문자열)
+          // 2순위: created_at Timestamp를 한국 시간으로 변환
           let createdAtStr = '방금 전';
-          if (data.created_at) {
+          if (data.created_at_kst) {
+            // 새로 저장된 주문 - KST 문자열 사용
+            createdAtStr = data.created_at_kst;
+          } else if (data.created_at) {
+            // 기존 주문 - Timestamp를 KST로 변환
             const date = data.created_at.toDate();
-            createdAtStr = date.toLocaleString('ko-KR');
+            createdAtStr = date.toLocaleString('ko-KR', {
+              timeZone: 'Asia/Seoul',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            });
           }
 
           return {
